@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hardware Portfolio — Embedded Systems</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              bg: '#060d1a',
+              card: '#0c172a',
+              elevated: '#111f38',
+              border: '#1e2f4d',
+            },
+            accent: {
+              cyan: '#00d4ff',
+              orange: '#ff7a2f',
+              green: '#22c55e',
+            }
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: #060d1a;
+      color: #e6edf7;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      background-image:
+        linear-gradient(rgba(30, 47, 77, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 47, 77, 0.22) 1px, transparent 1px),
+        radial-gradient(circle at 12% 8%, rgba(0, 212, 255, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(255, 122, 47, 0.06), transparent 36%);
+      background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
+    }
+
+    .glass-nav {
+      background: rgba(6, 13, 26, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1e2f4d;
+    }
+
+    .project-card {
+      background: linear-gradient(180deg, rgba(17, 31, 56, 0.84) 0%, rgba(12, 23, 42, 0.98) 100%);
+      border: 1px solid #1e2f4d;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 212, 255, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+    .project-card.arduino-accent:hover {
+      border-color: rgba(255, 122, 47, 0.5);
+    }
+
+    .modal-backdrop {
+      background: rgba(4, 8, 17, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.92); }
+    }
+    .live-dot {
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #060d1a; }
+    ::-webkit-scrollbar-thumb { background: #1e2f4d; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00d4ff; }
+  </style>
+</head>
+<body class="antialiased selection:bg-accent-cyan/30 selection:text-white min-h-screen flex flex-col">
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-9 h-9 rounded-lg bg-navy-elevated border border-navy-border flex items-center justify-center group-hover:border-accent-cyan/60 transition-colors">
+          <svg class="w-5 h-5 text-accent-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="6" width="12" height="12" rx="2" />
+            <rect x="9.5" y="9.5" width="5" height="5" rx="0.5" fill="currentColor" fill-opacity="0.25" />
+            <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-sm sm:text-base tracking-tight text-white group-hover:text-accent-cyan transition-colors">Hardware Portfolio</div>
+          <div class="text-[11px] font-mono text-[#8ba0be]">Embedded Systems</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1">
+        <a href="#projects" data-nav-filter="All" class="nav-jump px-3 py-2 rounded-lg text-sm font-medium text-[#e6edf7] hover:text-accent-cyan hover:bg-white/5 transition-colors">Projects</a>
+        <a href="#projects" data-nav-filter="ESP32" class="nav-jump px-3 py-2 rounded-lg text-sm font-medium text-[#8ba0be] hover:text-accent-cyan hover:bg-white/5 transition-colors">ESP32</a>
+        <a href="#projects" data-nav-filter="Arduino" class="nav-jump px-3 py-2 rounded-lg text-sm font-medium text-[#8ba0be] hover:text-accent-orange hover:bg-white/5 transition-colors">Arduino</a>
+        <a id="navGithubLink" href="https://github.com" target="_blank" rel="noopener noreferrer" class="ml-3 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-elevated border border-navy-border hover:border-accent-cyan/60 text-white text-xs font-semibold transition-all">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+          GitHub
+        </a>
+      </nav>
+
+      <!-- Mobile GitHub Button & Menu Toggle -->
+      <div class="flex md:hidden items-center gap-2">
+        <a id="navGithubMobile" href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-elevated border border-navy-border text-white text-xs font-semibold">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+          GitHub
+        </a>
+        <button id="mobileMenuBtn" class="p-2 rounded-lg text-[#8ba0be] hover:text-white hover:bg-white/10" aria-label="Toggle Menu" aria-expanded="false">
+          <svg id="hamburgerIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="closeMenuIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-navy-border bg-navy-bg/95 px-4 py-3 space-y-1">
+      <a href="#projects" data-nav-filter="All" class="nav-jump mobile-close block px-3 py-2 rounded-lg text-sm font-medium text-[#e6edf7] hover:bg-white/5">Projects</a>
+      <a href="#projects" data-nav-filter="ESP32" class="nav-jump mobile-close block px-3 py-2 rounded-lg text-sm font-medium text-[#8ba0be] hover:bg-white/5">ESP32</a>
+      <a href="#projects" data-nav-filter="Arduino" class="nav-jump mobile-close block px-3 py-2 rounded-lg text-sm font-medium text-[#8ba0be] hover:bg-white/5">Arduino</a>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- ==================== COMPACT HERO ==================== -->
+    <section class="pt-12 pb-8 sm:pt-14 sm:pb-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div class="max-w-2xl">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-3">
+              Embedded <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan to-accent-orange">Hardware Projects</span>
+            </h1>
+            <p class="text-sm sm:text-base text-[#8ba0be] leading-relaxed mb-5">
+              IoT telemetry, physics instrumentation, and interactive microcontroller builds on ESP32-WROOM &amp; Arduino Nano V3.0.
+            </p>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-navy-card border border-navy-border font-mono text-xs text-[#e6edf7]">
+                <span class="w-2 h-2 rounded-full bg-accent-cyan"></span>
+                1 ESP32 Build
+              </span>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-navy-card border border-navy-border font-mono text-xs text-[#e6edf7]">
+                <span class="w-2 h-2 rounded-full bg-accent-orange"></span>
+                2 Arduino Nano Builds
+              </span>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-navy-card border border-navy-border font-mono text-xs text-[#e6edf7]">
+                <span class="w-2 h-2 rounded-full bg-accent-green"></span>
+                3 Real Schematics
+              </span>
+            </div>
+          </div>
+
+          <div class="shrink-0">
+            <a id="heroGithubBtn" href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-accent-cyan hover:bg-cyan-300 text-navy-bg font-bold text-sm shadow-lg shadow-accent-cyan/20 transition-all">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+              </svg>
+              View on GitHub →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FILTER PILLS & 3-PROJECT GRID ==================== -->
+    <section id="projects" class="pb-16 sm:pb-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Minimal Filter Pills -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-7 border-b border-navy-border">
+          <div class="inline-flex p-1 rounded-xl bg-navy-card border border-navy-border" role="tablist" aria-label="Filter projects">
+            <button data-filter="All" class="filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-accent-cyan text-navy-bg transition-all">All (3)</button>
+            <button data-filter="ESP32" class="filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold text-[#8ba0be] hover:text-white transition-all">ESP32 (1)</button>
+            <button data-filter="Arduino" class="filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold text-[#8ba0be] hover:text-white transition-all">Arduino (2)</button>
+          </div>
+          <div id="filterCountLabel" class="font-mono text-xs text-[#8ba0be]">Showing 3 of 3 projects</div>
+        </div>
+
+        <!-- 3 Project Cards Grid -->
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CLEAN FOOTER ==================== -->
+  <footer class="border-t border-navy-border bg-navy-bg py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="text-xs font-mono text-[#8ba0be]">Embedded Hardware Portfolio</div>
+      <a id="footerGithubBtn" href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-card border border-navy-border hover:border-accent-cyan/60 text-white text-xs font-semibold transition-all">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </footer>
+
+  <!-- ==================== DETAIL MODAL ==================== -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-5xl max-h-[92vh] rounded-2xl border border-navy-border bg-navy-card shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 sm:px-6 py-4 border-b border-navy-border bg-navy-elevated/80 flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="modalCategoryBadge" class="px-2.5 py-0.5 rounded border font-mono text-[11px] font-semibold"></span>
+            <span id="modalStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold"></span>
+          </div>
+          <h3 id="modalTitle" class="text-lg sm:text-2xl font-bold text-white truncate"></h3>
+        </div>
+        <button id="closeModalBtn" class="p-2 rounded-lg text-[#8ba0be] hover:text-white hover:bg-white/10 transition-colors shrink-0" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Tabs & Zoom Controls -->
+      <div class="px-5 sm:px-6 py-2.5 border-b border-navy-border bg-navy-bg/70 flex flex-wrap items-center justify-between gap-3">
+        <div id="modalTabs" class="flex items-center gap-1.5" role="tablist"></div>
+        <div id="modalZoomControls" class="inline-flex items-center gap-1 bg-navy-card border border-navy-border rounded-lg p-0.5">
+          <button type="button" id="zoomOutBtn" class="px-2.5 py-1 rounded text-xs font-mono font-bold text-[#e6edf7] hover:bg-white/10" title="Zoom out">−</button>
+          <span id="zoomLevelLabel" class="px-2 text-[11px] font-mono text-[#8ba0be] min-w-[44px] text-center">100%</span>
+          <button type="button" id="zoomInBtn" class="px-2.5 py-1 rounded text-xs font-mono font-bold text-[#e6edf7] hover:bg-white/10" title="Zoom in">+</button>
+          <button type="button" id="zoomResetBtn" class="px-2.5 py-1 rounded text-[11px] font-mono text-accent-cyan hover:bg-white/10" title="Reset zoom">Reset</button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="modalBody" class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-6"></div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 sm:px-6 py-3.5 border-t border-navy-border bg-navy-elevated/60 flex flex-wrap items-center justify-between gap-3">
+        <span class="font-mono text-[11px] text-[#8ba0be]">Press ESC to close</span>
+        <a id="modalGithubBtn" href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent-cyan hover:bg-cyan-300 text-navy-bg text-xs font-bold transition-all">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+          View Source on GitHub →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIGURATION & LOGIC ==================== -->
+  <script>
+    /* =========================================================================
+     * EDITABLE CONFIGURATION
+     * Plug in your exact GitHub profile/repo URLs or adjust project status here.
+     * ========================================================================= */
+    const SITE_CONFIG = {
+      githubUrl: "https://github.com"
+    };
+
+    const PROJECTS = [
+      {
+        id: "esp32-env",
+        category: "ESP32",
+        title: "ESP32 Environmental Monitoring System",
+        status: "Live · Deployed",
+        isLive: true,
+        accent: "cyan",
+        subtitle: "Sardar Patel University · Dept. of Materials Science & Dept. of Physics",
+        description: "Real-time IoT environmental telemetry and safety alerting system built on an ESP32-WROOM module. Reads temperature and humidity via DHT11, detects hazardous gas via MQ-series gas sensor, monitors flame presence, updates a local I2C LCD display, and streams alerts to a mobile Firebase web dashboard (r-bb765.web.app).",
+        tags: ["ESP32-WROOM", "DHT11", "MQ Gas Sensor", "I2C LCD", "Firebase Web App", "C++"],
+        githubRepoUrl: SITE_CONFIG.githubUrl,
+        tabs: [
+          { id: "circuit", label: "Circuit Diagram", src: "images/circuit_image (2).png", fallback: "svg-esp32" },
+          { id: "dashboard", label: "Live Dashboard", src: "images/Dashboard.jpeg", fallback: "html-dashboard" }
+        ],
+        tableTitle: "Pinout & Signal Mapping",
+        tableHeaders: ["Component", "Connection", "Notes"],
+        tableRows: [
+          ["DHT11 Sensor", "GPIO 4 (Data), 3V3, GND", "Temperature & humidity telemetry"],
+          ["MQ Gas Sensor", "GPIO 13 (Signal), 3V3, GND", "Hazardous gas threshold detection"],
+          ["I2C LCD Module", "GPIO 21 (SDA), GPIO 22 (SCL), 5V (VCC), GND", "Note: verify LCD GND→GND and VCC→5V on physical build"],
+          ["Flame Alert", "Cloud Web Telemetry", "Integrated in deployed dashboard (Flame Monitoring)"]
+        ]
+      },
+      {
+        id: "arduino-pendulum",
+        category: "Arduino",
+        title: "Damped Pendulum Tracker",
+        status: "Completed",
+        isLive: false,
+        accent: "orange",
+        subtitle: "Arduino Nano V3.0 · MPU6050 6-Axis IMU · Python Analysis",
+        description: "High-resolution angular motion logger built using an Arduino Nano V3.0 and MPU6050 6-axis IMU over I2C, streaming real-time angular displacement over USB serial to Python for peak detection and exponential damping envelope fitting.",
+        tags: ["Arduino Nano V3.0", "MPU6050 IMU", "I2C", "USB Serial", "Python", "Curve Fitting"],
+        githubRepoUrl: SITE_CONFIG.githubUrl,
+        tabs: [
+          { id: "circuit", label: "Circuit Diagram", src: "images/circuit_image (1).png", fallback: "svg-pendulum" },
+          { id: "plot", label: "Damping Analysis Plot", src: "images/image_79bbab.png", fallback: "canvas-pendulum" }
+        ],
+        metrics: [
+          { label: "Estimated Amplitude", value: "≈ 3.56°" },
+          { label: "Estimated Frequency", value: "≈ 1.261 Hz" },
+          { label: "Fitted Decay", value: "A(t) = 18.68 · exp(-0.1381 · t)" },
+          { label: "Damping Coefficient γ", value: "≈ 0.1381 s⁻¹" },
+          { label: "Damping Time Constant τ", value: "≈ 7.24 s" }
+        ],
+        tableTitle: "I2C Wiring & Telemetry Pinout",
+        tableHeaders: ["Signal", "Arduino Nano Pin", "Wire Color"],
+        tableRows: [
+          ["MPU6050 VCC", "5V", "Magenta"],
+          ["MPU6050 GND", "GND", "Navy Blue"],
+          ["MPU6050 SCL", "A5", "Dark Green"],
+          ["MPU6050 SDA", "A4", "Yellow"],
+          ["Host Telemetry", "Mini-USB (To Computer)", "USB Cable"]
+        ]
+      },
+      {
+        id: "arduino-memory",
+        category: "Arduino",
+        title: "Memory Game",
+        status: "Completed",
+        isLive: false,
+        accent: "orange",
+        subtitle: "Arduino Nano V3.0 · JQ6500-16P Audio · 16×2 I2C LCD",
+        description: "Interactive Arduino Nano hardware memory game featuring 6 color-coded tactile pushbuttons with paired LEDs, a 16×2 I2C LCD scoreboard, piezo buzzer feedback, JQ6500-16P MP3 audio playback through an external speaker, dedicated Resume and Reset buttons, and a status indicator LED.",
+        tags: ["Arduino Nano V3.0", "JQ6500-16P Audio", "16×2 I2C LCD", "6 LEDs & Buttons", "Piezo Buzzer", "PCF8574"],
+        githubRepoUrl: SITE_CONFIG.githubUrl,
+        tabs: [
+          { id: "circuit", label: "Circuit Diagram", src: "images/circuit_image.png", fallback: "svg-memory" },
+          { id: "bom", label: "Component & Pin Map", src: null, fallback: "bom-table" }
+        ],
+        tableTitle: "Bill of Materials & Wiring Summary",
+        tableHeaders: ["Component", "Qty / Spec", "Wiring / Pins"],
+        tableRows: [
+          ["Arduino Nano V3.0", "1×", "Main game controller"],
+          ["Pushbuttons & LEDs + 330 Ω Resistors", "6× each", "Color sequence I/O (D3–D12)"],
+          ["JQ6500-16P V2.1 + Speaker + 1.00 kΩ Resistor", "1× set", "Voice & audio effects (RX0, D2)"],
+          ["16×2 LCD + PCF8574 I2C Backpack", "1×", "Score & level screen (A4 SDA, A5 SCL, 5V, GND)"],
+          ["Resume (Red) & Reset (Yellow) Buttons", "2×", "Session controls (A1, Reset)"],
+          ["Piezo Buzzer + Status LED (220 Ω)", "1× each", "Audio & state cues (A3, A2)"]
+        ]
+      }
+    ];
+
+    /* ==================== STATE ==================== */
+    let activeFilter = "All";
+    const cardTabIdx = { "esp32-env": 0, "arduino-pendulum": 0, "arduino-memory": 0 };
+    let modalProject = null;
+    let modalTabIdx = 0;
+    let modalZoom = 1;
+
+    /* ==================== FAITHFUL CIRKIT-DESIGNER SVG SCHEMATICS ==================== */
+    function getGridDefs(id) {
+      return `
+        <defs>
+          <pattern id="${id}-sm" width="16" height="16" patternUnits="userSpaceOnUse">
+            <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+          </pattern>
+          <pattern id="${id}-lg" width="80" height="80" patternUnits="userSpaceOnUse">
+            <rect width="80" height="80" fill="url(#${id}-sm)"/>
+            <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="#f6f8fa"/>
+        <rect width="100%" height="100%" fill="url(#${id}-lg)"/>`;
+    }
+
+    function getEsp32Svg() {
+      const leftPins = ["CLK","D0","D1","15","2","0","4","16","17","5","18","19","GND","21","RX","TX","22","23","GND"];
+      const rightPins = ["5V","D3","D2","13","GND","12","14","27","26","25","33","32","35","34","VN","VP","EN","3V3"];
+      return `
+      <svg viewBox="0 0 820 500" class="w-full h-full block" role="img" aria-label="ESP32-WROOM Environmental Monitoring Circuit Diagram">
+        ${getGridDefs("esp")}
+        <!-- Top-Right Watermark -->
+        <text x="795" y="28" text-anchor="end" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13" font-weight="600">Cirkit Designer · ESP32-WROOM</text>
+
+        <!-- DHT11 Module (Top-Left) -->
+        <rect x="64" y="54" width="66" height="88" rx="6" fill="#0ea5e9" stroke="#0369a1" stroke-width="2"/>
+        <g fill="#0284c7" stroke="#bae6fd" stroke-width="0.8">
+          <rect x="74" y="64" width="12" height="12"/><rect x="91" y="64" width="12" height="12"/><rect x="108" y="64" width="12" height="12"/>
+          <rect x="74" y="81" width="12" height="12"/><rect x="91" y="81" width="12" height="12"/><rect x="108" y="81" width="12" height="12"/>
+          <rect x="74" y="98" width="12" height="12"/><rect x="91" y="98" width="12" height="12"/><rect x="108" y="98" width="12" height="12"/>
+        </g>
+        <text x="97" y="132" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">DHT11</text>
+        <text x="80" y="154" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">+</text>
+        <text x="97" y="154" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">out</text>
+        <text x="114" y="154" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">−</text>
+
+        <!-- MQ Gas Sensor Module (Top-Center) -->
+        <rect x="314" y="42" width="76" height="114" rx="6" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
+        <circle cx="352" cy="80" r="26" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+        <circle cx="352" cy="80" r="19" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+        <circle cx="328" cy="118" r="3" fill="#22c55e"/>
+        <text x="335" y="121" fill="#bfdbfe" font-family="JetBrains Mono, monospace" font-size="6.5">PWR</text>
+        <circle cx="360" cy="118" r="3" fill="#ef4444"/>
+        <text x="367" y="121" fill="#bfdbfe" font-family="JetBrains Mono, monospace" font-size="6.5">DAT</text>
+        <text x="326" y="148" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="6.5">VCC</text>
+        <text x="343" y="148" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="6.5">GND</text>
+        <text x="361" y="148" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="6.5">AOUT</text>
+        <text x="379" y="148" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="6.5">DOUT</text>
+
+        <!-- ESP32-WROOM Vertical Dev Board (Lower-Left) -->
+        <rect x="164" y="166" width="136" height="278" rx="8" fill="#1f2937" stroke="#0f172a" stroke-width="2.5"/>
+        <!-- Micro-USB Top -->
+        <rect x="210" y="158" width="44" height="16" rx="2" fill="#94a3b8" stroke="#475569" stroke-width="1.2"/>
+        <!-- Boot & EN buttons -->
+        <rect x="186" y="182" width="16" height="10" rx="2" fill="#475569"/><text x="194" y="201" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="6.5">Boot</text>
+        <rect x="262" y="182" width="16" height="10" rx="2" fill="#475569"/><text x="270" y="201" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="6.5">EN</text>
+        <!-- CP2102 chip -->
+        <rect x="218" y="208" width="28" height="28" rx="2" fill="#0f172a" stroke="#475569"/>
+        <text x="232" y="225" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="5.5">CP2102</text>
+        <!-- Metallic RF Shield -->
+        <rect x="190" y="256" width="84" height="104" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+        <text x="232" y="294" text-anchor="middle" fill="#334155" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">ESPRESSIF</text>
+        <text x="232" y="308" text-anchor="middle" fill="#1e293b" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">ESP32-WROOM</text>
+        <!-- PCB Wi-Fi Meander Antenna -->
+        <path d="M 196 382 h 72 v 44 h -12 v -32 h -12 v 32 h -12 v -32 h -12 v 32 h -12 v -32 h -12" fill="none" stroke="#eab308" stroke-width="2.5"/>
+
+        <!-- Left Header Gold Pads + Labels -->
+        ${leftPins.map((lbl, i) => {
+          const py = 186 + i * 13.5;
+          return `<circle cx="172" cy="${py}" r="3.2" fill="#fbbf24" stroke="#78350f" stroke-width="0.6"/>
+                  <text x="179" y="${py + 2.5}" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="6.2">${lbl}</text>`;
+        }).join("")}
+        <!-- Right Header Gold Pads + Labels -->
+        ${rightPins.map((lbl, i) => {
+          const py = 186 + i * 14.2;
+          return `<circle cx="292" cy="${py}" r="3.2" fill="#fbbf24" stroke="#78350f" stroke-width="0.6"/>
+                  <text x="285" y="${py + 2.5}" text-anchor="end" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="6.2">${lbl}</text>`;
+        }).join("")}
+
+        <!-- Large Green I2C LCD Module (Right) -->
+        <rect x="468" y="182" width="320" height="224" rx="10" fill="#15803d" stroke="#14532d" stroke-width="2.5"/>
+        <rect x="494" y="212" width="268" height="164" rx="6" fill="#84cc16" stroke="#365314" stroke-width="2.5"/>
+        <text x="628" y="284" text-anchor="middle" fill="#1a2e05" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">I2C LCD DISPLAY</text>
+        <text x="628" y="310" text-anchor="middle" fill="#1a2e05" font-family="JetBrains Mono, monospace" font-size="12">T: 25.0C   H: 70.0%</text>
+        <!-- Left-side I2C Pins -->
+        <text x="462" y="232" text-anchor="end" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">GND</text>
+        <text x="462" y="256" text-anchor="end" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">VCC</text>
+        <text x="462" y="280" text-anchor="end" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">SDA</text>
+        <text x="462" y="304" text-anchor="end" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">SCL</text>
+
+        <!-- WIRING: -->
+        <!-- DHT11 '+' (red) -> 3V3 bus -->
+        <path d="M 80 158 V 176 H 46 V 468 H 324 V 427 H 292" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+        <!-- DHT11 'out' (dark blue) -> GPIO 4 -->
+        <path d="M 97 158 V 267 H 172" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+        <!-- DHT11 '-' (peach/salmon) -> Left GND -->
+        <path d="M 114 158 V 348 H 172" fill="none" stroke="#fb923c" stroke-width="2.2"/>
+
+        <!-- MQ VCC (red) -> 3V3 bus -->
+        <path d="M 326 156 V 427 H 292" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+        <!-- MQ GND (dark green) -> Right GND -->
+        <path d="M 343 156 V 243 H 292" fill="none" stroke="#15803d" stroke-width="2.4"/>
+        <!-- MQ DOUT (blue) -> GPIO 13 -->
+        <path d="M 379 156 V 229 H 292" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+
+        <!-- LCD GND (red wire per Cirkit sketch joining 3V3 line) -->
+        <path d="M 468 228 H 326" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+        <!-- LCD VCC (dark navy) -> ESP32 5V -->
+        <path d="M 468 252 H 416 V 186 H 292" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+        <!-- LCD SDA (bright green) -> GPIO 21 underneath antenna -->
+        <path d="M 468 276 H 432 V 454 H 146 V 361 H 172" fill="none" stroke="#16a34a" stroke-width="2.4"/>
+        <!-- LCD SCL (sky blue) -> GPIO 22 underneath antenna -->
+        <path d="M 468 300 H 446 V 466 H 134 V 402 H 172" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+      </svg>`;
+    }
+
+    function getDashboardHtml() {
+      return `
+      <div class="w-full h-full bg-[#0f172a] flex items-center justify-center p-2.5 sm:p-4 select-none">
+        <div class="w-full max-w-[235px] bg-white rounded-[26px] border-[5px] border-slate-800 shadow-2xl overflow-hidden flex flex-col">
+          <!-- Phone Status Bar -->
+          <div class="bg-slate-900 text-white text-[8px] font-mono px-3 py-1 flex items-center justify-between">
+            <span>19:10</span>
+            <span class="px-2 py-0.5 rounded-full bg-slate-800 text-[7px]">1 device</span>
+            <span>77%</span>
+          </div>
+          <!-- Dashboard Content -->
+          <div class="px-3.5 py-3 text-center bg-[#f8fafc] flex-1">
+            <div class="font-bold text-[11px] text-slate-900 leading-tight">Sardar Patel University</div>
+            <div class="text-[7.5px] font-semibold text-slate-600 mb-2.5">Department of Materials Science</div>
+
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-2.5 space-y-2">
+              <div>
+                <div class="text-[8.5px] font-bold text-slate-800 mb-1">Temperature</div>
+                <div class="w-full h-5 rounded-full bg-slate-200 overflow-hidden">
+                  <div class="h-full w-[42%] rounded-full flex items-center justify-center text-[8px] font-bold text-slate-950" style="background:linear-gradient(90deg,#f59e0b,#ef4444);">25.0°C</div>
+                </div>
+              </div>
+              <div>
+                <div class="text-[8.5px] font-bold text-slate-800 mb-1">Humidity</div>
+                <div class="w-full h-5 rounded-full bg-slate-200 overflow-hidden">
+                  <div class="h-full w-[70%] rounded-full flex items-center justify-center text-[8px] font-bold text-slate-950" style="background:linear-gradient(90deg,#1d4ed8,#06b6d4);">70.0%</div>
+                </div>
+              </div>
+              <div>
+                <div class="text-[8.5px] font-bold text-slate-800 mb-1">Gas Monitoring_1</div>
+                <div class="bg-[#ff1100] text-white rounded-full py-1 text-[8px] font-bold">Gas Detected</div>
+              </div>
+              <div>
+                <div class="text-[8.5px] font-bold text-slate-800 mb-1">Flame Monitoring</div>
+                <div class="bg-[#ff1100] text-white rounded-full py-1 text-[8px] font-bold">Flame Detected</div>
+              </div>
+            </div>
+            <div class="text-[7px] text-slate-400 mt-2">© Department of Physics</div>
+          </div>
+          <!-- Browser Bar -->
+          <div class="bg-slate-900 px-3 py-1.5 flex items-center justify-center">
+            <span class="px-3 py-0.5 rounded-full bg-slate-800 text-[7.5px] font-mono text-slate-300">r-bb765.web.app</span>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function getPendulumSvg() {
+      const left = ["TX1","RX0","RST","GND","D2","D3","D4","D5","D6","D7","D8","D9","D10","D11","D12"];
+      const right = ["VIN","GND","RST","5V","A7","A6","A5","A4","A3","A2","A1","A0","REF","3V3","D13"];
+      const mpuPins = ["VCC","GND","SCL","SDA","XDA","XCL","AD0","INT"];
+      return `
+      <svg viewBox="0 0 820 500" class="w-full h-full block" role="img" aria-label="Arduino Nano V3.0 and MPU6050 Circuit Diagram">
+        ${getGridDefs("pend")}
+        <text x="795" y="28" text-anchor="end" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13" font-weight="600">Cirkit Designer · Arduino Nano + MPU6050</text>
+
+        <!-- Arduino Nano V3.0 -->
+        <rect x="192" y="56" width="128" height="252" rx="8" fill="#0284c7" stroke="#0369a1" stroke-width="2.5"/>
+        <!-- ICSP header -->
+        <rect x="234" y="64" width="44" height="22" rx="2" fill="#334155"/>
+        <text x="256" y="106" text-anchor="middle" fill="#e0f2fe" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">ARDUINO</text>
+        <text x="256" y="120" text-anchor="middle" fill="#e0f2fe" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">NANO V3.0</text>
+        <!-- Reset button -->
+        <rect x="244" y="138" width="24" height="18" rx="3" fill="#e2e8f0" stroke="#64748b"/>
+        <circle cx="256" cy="147" r="5" fill="#1e293b"/>
+        <!-- ATmega chip -->
+        <rect x="230" y="196" width="52" height="52" rx="3" transform="rotate(45 256 222)" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+        ${left.map((l, i) => {
+          const y = 78 + i * 15;
+          return `<circle cx="202" cy="${y}" r="3" fill="#fbbf24" stroke="#78350f" stroke-width="0.6"/>
+                  <text x="209" y="${y + 2.5}" fill="#fff" font-family="JetBrains Mono, monospace" font-size="6.8">${l}</text>`;
+        }).join("")}
+        ${right.map((r, i) => {
+          const y = 78 + i * 15;
+          return `<circle cx="310" cy="${y}" r="3" fill="#fbbf24" stroke="#78350f" stroke-width="0.6"/>
+                  <text x="303" y="${y + 2.5}" text-anchor="end" fill="#fff" font-family="JetBrains Mono, monospace" font-size="6.8">${r}</text>`;
+        }).join("")}
+
+        <!-- Mini-USB to USB-A Cable pointing down -->
+        <rect x="234" y="302" width="44" height="28" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+        <rect x="242" y="330" width="28" height="60" rx="3" fill="#334155" stroke="#1e293b" stroke-width="1.5"/>
+        <rect x="248" y="390" width="16" height="46" fill="#0f172a"/>
+        <rect x="240" y="436" width="32" height="36" rx="2" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+        <!-- White Callout Badge -->
+        <rect x="294" y="434" width="136" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="362" y="455" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">To Computer</text>
+
+        <!-- MPU6050 Module (Right) -->
+        <text x="585" y="102" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">MPU6050</text>
+        <rect x="514" y="116" width="142" height="162" rx="8" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2.5"/>
+        <!-- QFN Chip -->
+        <rect x="576" y="176" width="44" height="44" rx="3" fill="#0f172a" stroke="#64748b"/>
+        <rect x="630" y="178" width="12" height="28" rx="1" fill="#eab308"/>
+        ${mpuPins.map((p, i) => {
+          const y = 132 + i * 18;
+          return `<circle cx="524" cy="${y}" r="3.2" fill="#cbd5e1" stroke="#334155" stroke-width="0.6"/>
+                  <text x="533" y="${y + 3}" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600">${p}</text>`;
+        }).join("")}
+
+        <!-- Exact 4 Color-Coded Orthogonal Wires -->
+        <!-- Magenta: 5V (y=123) -> VCC (y=132) -->
+        <path d="M 313 123 H 408 V 132 H 521" fill="none" stroke="#db2777" stroke-width="3.4"/>
+        <!-- Navy Blue: GND (y=93) -> GND (y=150) -->
+        <path d="M 313 93 H 424 V 150 H 521" fill="none" stroke="#1e3a8a" stroke-width="3.4"/>
+        <!-- Dark Green: A5 (y=168) -> SCL (y=168) -->
+        <path d="M 313 168 H 521" fill="none" stroke="#15803d" stroke-width="3.4"/>
+        <!-- Yellow: A4 (y=183) -> SDA (y=186) -->
+        <path d="M 313 183 H 416 V 186 H 521" fill="none" stroke="#eab308" stroke-width="3.4"/>
+      </svg>`;
+    }
+
+    function getMemoryGameSvg() {
+      const btnColors = ["#3b82f6","#22c55e","#eab308","#ef4444","#0ea5e9","#f59e0b"];
+      const wireColors = ["#2563eb","#16a34a","#eab308","#dc2626","#9333ea","#06b6d4"];
+      return `
+      <svg viewBox="0 0 820 500" class="w-full h-full block" role="img" aria-label="Memory Game Arduino Nano Circuit Diagram">
+        ${getGridDefs("mem")}
+        <text x="795" y="26" text-anchor="end" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13" font-weight="600">Cirkit Designer · Memory Game</text>
+
+        <!-- Shared Top Dark Navy GND Bus -->
+        <path d="M 52 108 H 768" fill="none" stroke="#1e3a8a" stroke-width="3"/>
+        <text x="64" y="102" fill="#1e3a8a" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">GND BUS</text>
+
+        <!-- Top-Left Black Speaker -->
+        <circle cx="104" cy="48" r="28" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="104" cy="48" r="14" fill="#0f172a" stroke="#475569"/>
+        <path d="M 104 76 V 92 H 214 V 74" fill="none" stroke="#9333ea" stroke-width="2.2"/>
+        <path d="M 114 74 V 86 H 204 V 74" fill="none" stroke="#1e3a8a" stroke-width="2.2"/>
+
+        <!-- JQ6500-16P V2.1 Audio Module -->
+        <rect x="190" y="24" width="116" height="50" rx="5" fill="#1e40af" stroke="#1e3a8a" stroke-width="2"/>
+        <text x="248" y="47" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">JQ6500-16P</text>
+        <text x="248" y="60" text-anchor="middle" fill="#bfdbfe" font-family="JetBrains Mono, monospace" font-size="8">V2.1 MP3</text>
+        <!-- Serial wires to Nano with 1.00 kΩ resistor on RX0 -->
+        <path d="M 284 74 V 214 H 374" fill="none" stroke="#0d9488" stroke-width="2.2"/>
+        <rect x="278" y="132" width="12" height="24" rx="2" fill="#d97706" stroke="#78350f"/>
+        <text x="295" y="148" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">1.00 kΩ</text>
+        <path d="M 262 74 V 226 H 374" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+        <path d="M 240 74 V 108" fill="none" stroke="#1e3a8a" stroke-width="2.2"/>
+
+        <!-- 6 Stacked Color-Coded Tactile Pushbuttons + LEDs + 330 Ω Resistors -->
+        ${btnColors.map((c, i) => {
+          const y = 132 + i * 44;
+          const wy = 238 + i * 11;
+          return `
+            <!-- GND tie -->
+            <path d="M 52 ${y+14} H 80" fill="none" stroke="#1e3a8a" stroke-width="1.8"/>
+            <line x1="52" y1="108" x2="52" y2="${y+14}" stroke="#1e3a8a" stroke-width="2"/>
+            <!-- Button square base + colored cap -->
+            <rect x="80" y="${y}" width="30" height="28" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+            <circle cx="95" cy="${y+14}" r="9" fill="${c}" stroke="#fff" stroke-width="0.6"/>
+            <!-- Paired LED -->
+            <circle cx="128" cy="${y+6}" r="6" fill="${c}" stroke="#334155" stroke-width="1"/>
+            <!-- 330 Ω Resistor with color bands -->
+            <rect x="142" y="${y+3}" width="26" height="7" rx="2" fill="#e5c07b" stroke="#78350f" stroke-width="0.7"/>
+            <line x1="148" y1="${y+3}" x2="148" y2="${y+10}" stroke="#f97316" stroke-width="2"/>
+            <line x1="154" y1="${y+3}" x2="154" y2="${y+10}" stroke="#f97316" stroke-width="2"/>
+            <line x1="160" y1="${y+3}" x2="160" y2="${y+10}" stroke="#78350f" stroke-width="2"/>
+            <text x="155" y="${y}" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700">330 Ω</text>
+            <!-- Orthogonal wire to Nano D3-D12 -->
+            <path d="M 168 ${y+6.5} H ${250 + i*12} V ${wy} H 374" fill="none" stroke="${wireColors[i]}" stroke-width="2"/>
+          `;
+        }).join("")}
+
+        <!-- Center Arduino Nano V3.0 -->
+        <rect x="374" y="182" width="84" height="148" rx="7" fill="#0284c7" stroke="#0369a1" stroke-width="2.5"/>
+        <text x="416" y="206" text-anchor="middle" fill="#e0f2fe" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">ARDUINO</text>
+        <text x="416" y="218" text-anchor="middle" fill="#e0f2fe" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">NANO V3.0</text>
+        <rect x="396" y="246" width="40" height="40" rx="2" transform="rotate(45 416 266)" fill="#0f172a"/>
+        <rect x="404" y="324" width="24" height="12" rx="2" fill="#cbd5e1" stroke="#475569"/>
+
+        <!-- Top-Right Controls: Resume, Reset, Piezo Buzzer, Status Red LED (220 Ω) -->
+        <!-- Resume Button -->
+        <text x="530" y="132" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">Resume</text>
+        <rect x="512" y="140" width="36" height="34" rx="5" fill="#1e293b"/>
+        <circle cx="530" cy="157" r="10" fill="#ef4444"/>
+        <path d="M 530 108 V 140" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+        <path d="M 530 174 V 262 H 458" fill="none" stroke="#f97316" stroke-width="2.2"/>
+
+        <!-- Reset Button -->
+        <text x="598" y="132" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">Reset</text>
+        <rect x="580" y="140" width="36" height="34" rx="5" fill="#1e293b"/>
+        <circle cx="598" cy="157" r="10" fill="#eab308"/>
+        <path d="M 598 108 V 140" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+        <path d="M 598 174 V 276 H 458" fill="none" stroke="#ca8a04" stroke-width="2.2"/>
+
+        <!-- Piezo Buzzer -->
+        <circle cx="678" cy="157" r="22" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+        <circle cx="678" cy="157" r="6" fill="#94a3b8"/>
+        <path d="M 678 108 V 135" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+        <path d="M 678 179 V 248 H 458" fill="none" stroke="#78350f" stroke-width="2.2"/>
+
+        <!-- Status Red LED + 220 Ω Resistor -->
+        <circle cx="748" cy="144" r="8" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.2"/>
+        <rect x="742" y="164" width="12" height="22" rx="2" fill="#e5c07b" stroke="#78350f" stroke-width="0.8"/>
+        <text x="758" y="179" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700">220 Ω</text>
+        <path d="M 748 108 V 136" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+        <path d="M 748 186 V 234 H 458" fill="none" stroke="#06b6d4" stroke-width="2.2"/>
+
+        <!-- Bottom-Center 16x2 Green LCD Screen + PCF8574 I2C Backpack -->
+        <rect x="272" y="360" width="292" height="94" rx="8" fill="#15803d" stroke="#14532d" stroke-width="2.5"/>
+        <rect x="292" y="376" width="252" height="62" rx="4" fill="#84cc16" stroke="#365314" stroke-width="2"/>
+        <text x="418" y="404" text-anchor="middle" fill="#1a2e05" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">16X2 LCD SCREEN</text>
+        <text x="418" y="426" text-anchor="middle" fill="#1a2e05" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">----##----</text>
+        <!-- PCF8574 Backpack below -->
+        <rect x="364" y="454" width="166" height="32" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+        <text x="447" y="474" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">PCF8574 I2C</text>
+
+        <!-- 4 Right-Edge PCF8574 I2C Wires -->
+        <path d="M 530 462 H 768 V 108" fill="none" stroke="#1e3a8a" stroke-width="2.2"/>
+        <path d="M 530 469 H 632 V 292 H 458" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+        <path d="M 530 476 H 646 V 304 H 458" fill="none" stroke="#0d9488" stroke-width="2.2"/>
+        <path d="M 530 483 H 660 V 316 H 458" fill="none" stroke="#9333ea" stroke-width="2.2"/>
+      </svg>`;
+    }
+
+    /* ==================== HIGH-DPI PENDULUM CANVAS PLOT ==================== */
+    function drawPendulumPlot(canvas, hoverT = null) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.clientWidth || 560;
+      const h = canvas.clientHeight || 340;
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = { top: 30, right: 20, bottom: 42, left: 48 };
+      const pw = w - pad.left - pad.right;
+      const ph = h - pad.top - pad.bottom;
+
+      const tMin = 3.0, tMax = 28.0;
+      const yMin = -11.5, yMax = 13.5;
+      const xOf = (t) => pad.left + ((t - tMin) / (tMax - tMin)) * pw;
+      const yOf = (y) => pad.top + ph - ((y - yMin) / (yMax - yMin)) * ph;
+
+      // Grid
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 0.8;
+      [5, 10, 15, 20, 25].forEach(tx => {
+        ctx.beginPath(); ctx.moveTo(xOf(tx), pad.top); ctx.lineTo(xOf(tx), pad.top + ph); ctx.stroke();
+        ctx.fillStyle = "#334155"; ctx.font = "10px Inter, sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(String(tx), xOf(tx), pad.top + ph + 14);
+      });
+      [-10, -5, 0, 5, 10].forEach(yy => {
+        ctx.beginPath(); ctx.moveTo(pad.left, yOf(yy)); ctx.lineTo(pad.left + pw, yOf(yy)); ctx.stroke();
+        ctx.fillStyle = "#334155"; ctx.font = "10px Inter, sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(String(yy), pad.left - 6, yOf(yy) + 3);
+      });
+
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1.1;
+      ctx.strokeRect(pad.left, pad.top, pw, ph);
+
+      // Real fitted parameters
+      const A0 = 18.68, gamma = 0.1381, freq = 1.261, t0 = 3.2;
+      const envAt = (t) => A0 * Math.exp(-gamma * t);
+      const yAt = (t) => envAt(t) * Math.cos(2 * Math.PI * freq * (t - 3.35));
+
+      // Damped oscillation curve
+      ctx.beginPath();
+      for (let i = 0; i <= 480; i++) {
+        const t = t0 + (i / 480) * (27.5 - t0);
+        const y = yAt(t);
+        if (i === 0) ctx.moveTo(xOf(t), yOf(y));
+        else ctx.lineTo(xOf(t), yOf(y));
+      }
+      ctx.strokeStyle = "rgba(59,130,246,0.78)";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // Green dashed Exponential Fit envelope
+      ctx.beginPath();
+      for (let i = 0; i <= 220; i++) {
+        const t = t0 + (i / 220) * (27.5 - t0);
+        if (i === 0) ctx.moveTo(xOf(t), yOf(envAt(t)));
+        else ctx.lineTo(xOf(t), yOf(envAt(t)));
+      }
+      ctx.strokeStyle = "#15803d";
+      ctx.setLineDash([5, 3]);
+      ctx.lineWidth = 1.9;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Red Detected Peaks
+      for (let k = 0; k < 36; k++) {
+        const tp = 3.35 + k * (1 / freq);
+        if (tp < t0 || tp > 27.5) continue;
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath();
+        ctx.arc(xOf(tp), yOf(yAt(tp)), 3.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Labels
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 11.5px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Pendulum Motion with Damping Envelope Fit", pad.left + pw / 2, 18);
+
+      ctx.font = "10.5px Inter, sans-serif";
+      ctx.fillText("Time (s)", pad.left + pw / 2, h - 10);
+
+      ctx.save();
+      ctx.translate(14, pad.top + ph / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText("Angle (degrees)", 0, 0);
+      ctx.restore();
+
+      // Legend top-right
+      const lx = pad.left + pw - 166, ly = pad.top + 6;
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 0.8;
+      ctx.fillRect(lx, ly, 160, 44);
+      ctx.strokeRect(lx, ly, 160, 44);
+      ctx.font = "8.5px Inter, sans-serif";
+      ctx.textAlign = "left";
+      ctx.strokeStyle = "rgba(59,130,246,0.9)"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(lx + 6, ly + 11); ctx.lineTo(lx + 20, ly + 11); ctx.stroke();
+      ctx.fillStyle = "#1e293b"; ctx.fillText("Angular Displacement Over Time", lx + 25, ly + 14);
+      ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.arc(lx + 13, ly + 23, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#1e293b"; ctx.fillText("Detected Peaks", lx + 25, ly + 26);
+      ctx.strokeStyle = "#15803d"; ctx.setLineDash([4, 2]);
+      ctx.beginPath(); ctx.moveTo(lx + 6, ly + 35); ctx.lineTo(lx + 20, ly + 35); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#1e293b"; ctx.fillText("Exponential Fit", lx + 25, ly + 38);
+
+      // Hover readout
+      if (hoverT !== null && hoverT >= t0 && hoverT <= 27.5) {
+        const yVal = yAt(hoverT);
+        const eVal = envAt(hoverT);
+        const hx = xOf(hoverT), hy = yOf(yVal);
+        ctx.strokeStyle = "rgba(15,23,42,0.35)";
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(hx, pad.top); ctx.lineTo(hx, pad.top + ph); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath(); ctx.arc(hx, hy, 3.8, 0, Math.PI * 2); ctx.fill();
+
+        const tip = `t=${hoverT.toFixed(2)}s  θ=${yVal.toFixed(2)}°  A(t)=${eVal.toFixed(2)}°`;
+        ctx.font = "9.5px JetBrains Mono, monospace";
+        const tw = ctx.measureText(tip).width + 12;
+        const bx = Math.min(hx + 8, w - tw - 10);
+        const by = Math.max(pad.top + 6, hy - 26);
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(bx, by, tw, 20);
+        ctx.fillStyle = "#00d4ff";
+        ctx.fillText(tip, bx + 6, by + 13);
+      }
+    }
+
+    function renderFallback(type) {
+      if (type === "svg-esp32") return getEsp32Svg();
+      if (type === "html-dashboard") return getDashboardHtml();
+      if (type === "svg-pendulum") return getPendulumSvg();
+      if (type === "canvas-pendulum") return `<canvas class="pendulum-canvas w-full h-full block"></canvas>`;
+      if (type === "svg-memory") return getMemoryGameSvg();
+      return "";
+    }
+
+    window.__fallbackSwap = function(imgEl, fallbackType) {
+      const wrap = document.createElement("div");
+      wrap.className = "w-full h-full";
+      wrap.innerHTML = renderFallback(fallbackType);
+      imgEl.replaceWith(wrap);
+      const canvas = wrap.querySelector(".pendulum-canvas");
+      if (canvas) {
+        drawPendulumPlot(canvas);
+        attachCanvasHover(canvas);
+      }
+    };
+
+    function attachCanvasHover(canvas) {
+      canvas.addEventListener("mousemove", (e) => {
+        const r = canvas.getBoundingClientRect();
+        const frac = (e.clientX - r.left - 48) / (r.width - 68);
+        const t = 3.0 + frac * 25.0;
+        drawPendulumPlot(canvas, frac >= 0 && frac <= 1 ? t : null);
+      });
+      canvas.addEventListener("mouseleave", () => drawPendulumPlot(canvas, null));
+    }
+
+    /* ==================== RENDER 3 PROJECT CARDS ==================== */
+    function renderCards() {
+      const grid = document.getElementById("projectsGrid");
+      const list = activeFilter === "All" ? PROJECTS : PROJECTS.filter(p => p.category === activeFilter);
+      document.getElementById("filterCountLabel").textContent = `Showing ${list.length} of ${PROJECTS.length} projects`;
+
+      grid.innerHTML = list.map(proj => {
+        const isEsp = proj.accent === "cyan";
+        const idx = cardTabIdx[proj.id] || 0;
+        const tab = proj.tabs[idx];
+        const statusCls = proj.isLive
+          ? "bg-accent-green/15 text-accent-green border border-accent-green/35"
+          : "bg-white/5 text-[#e6edf7] border border-white/15";
+        const toggleTabs = proj.tabs.filter(t => t.src);
+
+        return `
+        <article class="project-card ${isEsp ? "" : "arduino-accent"} rounded-2xl overflow-hidden flex flex-col">
+          <!-- Visual Frame -->
+          <div class="relative aspect-[16/10] bg-navy-bg border-b border-navy-border overflow-hidden cursor-pointer" data-open-id="${proj.id}">
+            <img src="${tab.src}" alt="${proj.title} — ${tab.label}" class="w-full h-full object-cover"
+                 onerror="window.__fallbackSwap(this, '${tab.fallback}')" />
+            ${toggleTabs.length > 1 ? `
+              <div class="absolute bottom-2.5 right-2.5 z-10 inline-flex p-0.5 rounded-lg bg-navy-bg/90 border border-navy-border backdrop-blur">
+                ${toggleTabs.map((t, i) => `
+                  <button type="button" data-card-switch="${proj.id}" data-card-idx="${i}"
+                    class="px-2.5 py-1 rounded-md text-[10px] font-mono font-semibold transition-all ${i === idx ? (isEsp ? "bg-accent-cyan text-navy-bg" : "bg-accent-orange text-navy-bg") : "text-[#8ba0be] hover:text-white"}">
+                    ${t.label}
+                  </button>`).join("")}
+              </div>` : ""}
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-5 flex flex-col flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded border font-mono text-[11px] font-semibold ${isEsp ? "bg-accent-cyan/15 text-accent-cyan border-accent-cyan/35" : "bg-accent-orange/15 text-accent-orange border-accent-orange/35"}">${proj.category}</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold ${statusCls}">
+                ${proj.isLive ? `<span class="w-1.5 h-1.5 rounded-full bg-accent-green live-dot"></span>` : ""}
+                ${proj.status}
+              </span>
+            </div>
+
+            <h2 class="text-lg font-bold text-white leading-snug mb-2 cursor-pointer hover:text-accent-cyan transition-colors" data-open-id="${proj.id}">${proj.title}</h2>
+            <p class="text-xs sm:text-sm text-[#8ba0be] leading-relaxed mb-4 flex-1">${proj.description}</p>
+
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${proj.tags.map(tag => `<span class="px-2 py-0.5 rounded bg-navy-bg border border-navy-border text-[10px] font-mono text-[#e6edf7]">${tag}</span>`).join("")}
+            </div>
+
+            <div class="flex items-center gap-2.5 pt-1">
+              <button type="button" data-open-id="${proj.id}" class="flex-1 py-2.5 rounded-xl text-xs font-bold transition-all ${isEsp ? "bg-accent-cyan text-navy-bg hover:bg-cyan-300" : "bg-accent-orange text-navy-bg hover:bg-orange-400"}">
+                Inspect Project →
+              </button>
+              <a href="${proj.githubRepoUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-navy-elevated border border-navy-border hover:border-accent-cyan/60 text-white text-xs font-semibold transition-all whitespace-nowrap">
+                GitHub →
+              </a>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+
+      grid.querySelectorAll("[data-card-switch]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          cardTabIdx[btn.dataset.cardSwitch] = Number(btn.dataset.cardIdx);
+          renderCards();
+        });
+      });
+
+      grid.querySelectorAll("[data-open-id]").forEach(el => {
+        el.addEventListener("click", () => openModal(el.dataset.openId));
+      });
+    }
+
+    /* ==================== DETAIL MODAL WITH ZOOM ==================== */
+    function openModal(id) {
+      modalProject = PROJECTS.find(p => p.id === id);
+      if (!modalProject) return;
+      modalTabIdx = 0;
+      modalZoom = 1;
+
+      const isEsp = modalProject.accent === "cyan";
+      const cat = document.getElementById("modalCategoryBadge");
+      cat.textContent = modalProject.category;
+      cat.className = `px-2.5 py-0.5 rounded border font-mono text-[11px] font-semibold ${isEsp ? "bg-accent-cyan/15 text-accent-cyan border-accent-cyan/35" : "bg-accent-orange/15 text-accent-orange border-accent-orange/35"}`;
+
+      const st = document.getElementById("modalStatusBadge");
+      st.className = `inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold ${modalProject.isLive ? "bg-accent-green/15 text-accent-green border border-accent-green/35" : "bg-white/5 text-[#e6edf7] border border-white/15"}`;
+      st.innerHTML = `${modalProject.isLive ? `<span class="w-1.5 h-1.5 rounded-full bg-accent-green live-dot"></span>` : ""}${modalProject.status}`;
+
+      document.getElementById("modalTitle").textContent = modalProject.title;
+      document.getElementById("modalGithubBtn").href = modalProject.githubRepoUrl;
+
+      document.getElementById("projectModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      renderModal();
+    }
+
+    function closeModal() {
+      document.getElementById("projectModal").classList.add("hidden");
+      document.body.style.overflow = "";
+      modalProject = null;
+    }
+
+    function updateZoomDisplay() {
+      document.getElementById("zoomLevelLabel").textContent = `${Math.round(modalZoom * 100)}%`;
+      const target = document.getElementById("modalZoomTarget");
+      if (target) {
+        target.style.transform = `scale(${modalZoom})`;
+      }
+    }
+
+    function renderModal() {
+      const p = modalProject;
+      if (!p) return;
+      const isEsp = p.accent === "cyan";
+      const tab = p.tabs[modalTabIdx];
+
+      document.getElementById("modalTabs").innerHTML = p.tabs.map((t, i) => `
+        <button type="button" data-mtab="${i}"
+          class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${i === modalTabIdx ? (isEsp ? "bg-accent-cyan text-navy-bg" : "bg-accent-orange text-navy-bg") : "text-[#8ba0be] hover:text-white hover:bg-white/5"}">
+          ${t.label}
+        </button>`).join("");
+
+      document.querySelectorAll("[data-mtab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          modalTabIdx = Number(btn.dataset.mtab);
+          modalZoom = 1;
+          renderModal();
+        });
+      });
+
+      const zoomControls = document.getElementById("modalZoomControls");
+      const showZoom = tab.fallback !== "bom-table";
+      zoomControls.classList.toggle("hidden", !showZoom);
+      document.getElementById("zoomLevelLabel").textContent = `${Math.round(modalZoom * 100)}%`;
+
+      const body = document.getElementById("modalBody");
+      const visualHtml = tab.src
+        ? `<div class="rounded-xl border border-navy-border bg-navy-bg overflow-auto max-h-[58vh]">
+             <div id="modalZoomTarget" style="transform: scale(${modalZoom}); transform-origin: top left; transition: transform 0.15s ease;" class="w-full min-h-[280px] aspect-[16/10]">
+               <img src="${tab.src}" alt="${p.title} — ${tab.label}" class="w-full h-full object-contain bg-navy-bg"
+                    onerror="window.__fallbackSwap(this, '${tab.fallback}')" />
+             </div>
+           </div>`
+        : "";
+
+      const metricsHtml = p.metrics && tab.id === "plot"
+        ? `<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+             ${p.metrics.map(m => `
+               <div class="rounded-xl bg-navy-bg border border-navy-border p-3">
+                 <div class="text-[10px] font-mono text-[#8ba0be] mb-1">${m.label}</div>
+                 <div class="font-mono text-xs sm:text-sm font-bold text-white">${m.value}</div>
+               </div>`).join("")}
+           </div>`
+        : "";
+
+      const tableHtml = `
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider ${isEsp ? "text-accent-cyan" : "text-accent-orange"} mb-3">${p.tableTitle}</h4>
+          <div class="rounded-xl border border-navy-border overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[520px]">
+              <thead>
+                <tr class="bg-navy-elevated border-b border-navy-border text-[10px] font-mono uppercase text-[#8ba0be]">
+                  ${p.tableHeaders.map(h => `<th class="py-2.5 px-4">${h}</th>`).join("")}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-navy-border/60 text-xs">
+                ${p.tableRows.map(r => `
+                  <tr class="hover:bg-white/[0.02]">
+                    <td class="py-2.5 px-4 font-semibold text-white">${r[0]}</td>
+                    <td class="py-2.5 px-4 font-mono ${isEsp ? "text-accent-cyan" : "text-accent-orange"}">${r[1]}</td>
+                    <td class="py-2.5 px-4 text-[#8ba0be]">${r[2]}</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+
+      body.innerHTML = `
+        <p class="text-sm text-[#8ba0be] leading-relaxed">${p.description}</p>
+        ${visualHtml}
+        ${metricsHtml}
+        ${tableHtml}
+      `;
+    }
+
+    /* ==================== EVENT WIRING ==================== */
+    function setFilter(f) {
+      activeFilter = f;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.className = btn.dataset.filter === f
+          ? "filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-accent-cyan text-navy-bg transition-all"
+          : "filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold text-[#8ba0be] hover:text-white transition-all";
+      });
+      renderCards();
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => setFilter(btn.dataset.filter));
+    });
+    document.querySelectorAll(".nav-jump").forEach(a => {
+      a.addEventListener("click", () => {
+        if (a.dataset.navFilter) setFilter(a.dataset.navFilter);
+      });
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("projectModal").addEventListener("click", (e) => {
+      if (e.target.id === "projectModal") closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalProject) closeModal();
+    });
+
+    document.getElementById("zoomInBtn").addEventListener("click", () => {
+      modalZoom = Math.min(2.5, +(modalZoom + 0.25).toFixed(2));
+      updateZoomDisplay();
+    });
+    document.getElementById("zoomOutBtn").addEventListener("click", () => {
+      modalZoom = Math.max(0.75, +(modalZoom - 0.25).toFixed(2));
+      updateZoomDisplay();
+    });
+    document.getElementById("zoomResetBtn").addEventListener("click", () => {
+      modalZoom = 1;
+      updateZoomDisplay();
+    });
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileMenuBtn.addEventListener("click", () => {
+      const open = !mobileMenu.classList.toggle("hidden");
+      document.getElementById("hamburgerIcon").classList.toggle("hidden", open);
+      document.getElementById("closeMenuIcon").classList.toggle("hidden", !open);
+      mobileMenuBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.querySelectorAll(".mobile-close").forEach(el => {
+      el.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        document.getElementById("hamburgerIcon").classList.remove("hidden");
+        document.getElementById("closeMenuIcon").classList.add("hidden");
+      });
+    });
+
+    // Bind global GitHub URLs from SITE_CONFIG
+    ["navGithubLink", "navGithubMobile", "heroGithubBtn", "footerGithubBtn"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = SITE_CONFIG.githubUrl;
+    });
+
+    window.addEventListener("resize", () => {
+      document.querySelectorAll(".pendulum-canvas").forEach(c => drawPendulumPlot(c));
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
